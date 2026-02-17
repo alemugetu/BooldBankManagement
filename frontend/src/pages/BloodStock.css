@@ -1,0 +1,691 @@
+/* Blood Stock Page Styles */
+
+.blood-stock-page {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Header */
+.blood-stock-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 1rem;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.back-button:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.header-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #e2e8f0;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-title h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.blood-icon {
+  color: #dc2626;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+/* Main Content */
+.blood-stock-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  transition: box-shadow 0.2s;
+}
+
+.summary-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card.border-critical {
+  border-color: #dc2626;
+}
+
+.summary-card.border-low {
+  border-color: #f59e0b;
+}
+
+.summary-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0 0 0.25rem 0;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.summary-value.critical {
+  color: #dc2626;
+}
+
+.summary-value.low {
+  color: #f59e0b;
+}
+
+.summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-icon.primary {
+  background-color: #eff6ff;
+  color: #3b82f6;
+}
+
+.summary-icon.secondary {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.summary-icon.critical {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.summary-icon.low {
+  background-color: #fffbeb;
+  color: #f59e0b;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stock Grid */
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .stock-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stock-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stock-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.stock-card-link:hover .stock-card {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.stock-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.stock-card-indicator {
+  height: 4px;
+}
+
+.stock-card-indicator.critical {
+  background-color: #dc2626;
+}
+
+.stock-card-indicator.low {
+  background-color: #f59e0b;
+}
+
+.stock-card-indicator.moderate {
+  background-color: #eab308;
+}
+
+.stock-card-indicator.sufficient {
+  background-color: #22c55e;
+}
+
+.stock-card-header {
+  padding: 1rem 1.25rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.blood-type {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+
+.status-badge.critical {
+  color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.status-badge.low {
+  color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+.status-badge.moderate {
+  color: #ca8a04;
+  background-color: #fefce8;
+}
+
+.status-badge.sufficient {
+  color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+.stock-card-body {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.units-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.units-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.units-label {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.progress-section {
+  margin-bottom: 1rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.progress-label {
+  color: #64748b;
+}
+
+.progress-value {
+  font-weight: 500;
+}
+
+.progress-value.critical {
+  color: #dc2626;
+}
+
+.progress-value.low {
+  color: #f59e0b;
+}
+
+.progress-value.moderate {
+  color: #ca8a04;
+}
+
+.progress-value.sufficient {
+  color: #16a34a;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.critical {
+  background-color: #dc2626;
+}
+
+.progress-fill.low {
+  background-color: #f59e0b;
+}
+
+.progress-fill.moderate {
+  background-color: #eab308;
+}
+
+.progress-fill.sufficient {
+  background-color: #22c55e;
+}
+
+.last-updated {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Legend */
+.legend-card {
+  margin-top: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1.25rem;
+}
+
+.legend-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 1rem 0;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.critical {
+  background-color: #dc2626;
+}
+
+.legend-dot.low {
+  background-color: #f59e0b;
+}
+
+.legend-dot.moderate {
+  background-color: #eab308;
+}
+
+.legend-dot.sufficient {
+  background-color: #22c55e;
+}
+
+/* Responsive header */
+@media (max-width: 640px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .header-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.stock-card-indicator.critical {
+  background-color: #dc2626;
+}
+
+.stock-card-indicator.low {
+  background-color: #f59e0b;
+}
+
+.stock-card-indicator.moderate {
+  background-color: #eab308;
+}
+
+.stock-card-indicator.sufficient {
+  background-color: #22c55e;
+}
+
+.stock-card-header {
+  padding: 1rem 1.25rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.blood-type {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+
+.status-badge.critical {
+  color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.status-badge.low {
+  color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+.status-badge.moderate {
+  color: #ca8a04;
+  background-color: #fefce8;
+}
+
+.status-badge.sufficient {
+  color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+.stock-card-body {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.units-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.units-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.units-label {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.progress-section {
+  margin-bottom: 1rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.progress-label {
+  color: #64748b;
+}
+
+.progress-value {
+  font-weight: 500;
+}
+
+.progress-value.critical {
+  color: #dc2626;
+}
+
+.progress-value.low {
+  color: #f59e0b;
+}
+
+.progress-value.moderate {
+  color: #ca8a04;
+}
+
+.progress-value.sufficient {
+  color: #16a34a;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.critical {
+  background-color: #dc2626;
+}
+
+.progress-fill.low {
+  background-color: #f59e0b;
+}
+
+.progress-fill.moderate {
+  background-color: #eab308;
+}
+
+.progress-fill.sufficient {
+  background-color: #22c55e;
+}
+
+.last-updated {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Legend */
+.legend-card {
+  margin-top: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1.25rem;
+}
+
+.legend-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 1rem 0;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.critical {
+  background-color: #dc2626;
+}
+
+.legend-dot.low {
+  background-color: #f59e0b;
+}
+
+.legend-dot.moderate {
+  background-color: #eab308;
+}
+
+.legend-dot.sufficient {
+  background-color: #22c55e;
+}
+
+/* Responsive header */
+@media (max-width: 640px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .header-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

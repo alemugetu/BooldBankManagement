@@ -1,0 +1,127 @@
+.add-donor-container {
+  max-width: 90%;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #d3d3d3;
+  border-radius: 8px;
+  background-color: #fefefe;
+}
+
+.name-container {
+  display: flex;
+  gap: 10px;
+}
+.donor-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.donor-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.add-donor-container hr {
+  margin-bottom: 20px;
+  border: none;
+  height: 2px;
+  background-color: red;
+}
+.add-donor-container h1 {
+  text-align: center;
+  color: #b22222;
+}
+
+.donor-form h2 {
+  margin-bottom: 25px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 8px 0;
+}
+
+.form-grid select,
+.form-grid input,
+.donor-form textarea {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.donor-form textarea {
+  margin-top: 5px;
+}
+
+button[type="submit"] {
+  width: 150px;
+  margin: auto;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 4px;
+  border: none;
+  background-color: #b22222;
+  color: whitesmoke;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 4px;
+  border: none;
+  background-color: #1a1a1a;
+  color: whitesmoke;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+button[type="submit"]:hover {
+  background-color: #8b0000;
+}
+
+.required-file {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.required-field{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.required-field div input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.required-field .inside-input {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.required-field [type="checkbox"] {
+  width: auto;
+  margin-top: 10px;
+}
+
+span {
+  color: red;
+}

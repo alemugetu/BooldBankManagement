@@ -1,0 +1,236 @@
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #1a1b1e; /* Darker, more modern gray */
+  color: #a0a0a0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  border-right: 1px solid #2f3036;
+  box-sizing: border-box;
+  z-index: 1000;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+  padding: 24px 12px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 0 12px;
+  position: relative;
+  min-height: 32px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  justify-content: center;
+  padding: 0;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  color: #e74c3c; /* Blood red brand color */
+  flex-shrink: 0;
+}
+
+.brand-name {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #5c5f66;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-left: auto;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background-color: #25262b;
+  color: #ffffff;
+}
+
+.sidebar.collapsed .toggle-btn {
+  position: absolute;
+  top: -12px;
+  right: -12px; /* Position it slightly outside or on the edge */
+  background-color: #2c2e33;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #2f3036;
+  color: #a0a0a0;
+  margin: 0;
+}
+
+/* Adjust layout when collapsed to center items */
+.sidebar.collapsed .logo-icon {
+  margin: 0 auto;
+}
+
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #5c5f66;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  white-space: nowrap;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  color: #a0a0a0;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  position: relative; /* For tooltip positioning */
+}
+
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.nav-link:hover {
+  background-color: #25262b;
+  color: #ffffff;
+}
+
+.nav-tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #333;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  margin-left: 10px;
+  z-index: 1100;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  font-weight: 500;
+}
+
+/* Arrow for the tooltip */
+.nav-tooltip::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 4px 4px 4px 0;
+  border-style: solid;
+  border-color: transparent #333 transparent transparent;
+}
+
+.sidebar.collapsed .nav-link:hover .nav-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(5px);
+}
+
+.nav-link.active {
+  background-color: #2c2e33;
+  color: #ffffff;
+}
+
+.nav-link.active .nav-icon {
+  color: #e74c3c;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid #2f3036;
+  padding-top: 24px;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: none;
+  border: none;
+  color: #a0a0a0;
+  cursor: pointer;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .logout-btn {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.logout-btn:hover {
+  background-color: #2c2e33; /* Red background for logout warning */
+  color: #ff6b6b;
+}
+
+/* Scrollbar styling for the sidebar content if it overflows */
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+/* Allow tooltips to overflow when collapsed */
+.sidebar.collapsed .sidebar-content {
+  overflow: visible;
+}
+
+.sidebar-content::-webkit-scrollbar {
+  display: none;
+}
